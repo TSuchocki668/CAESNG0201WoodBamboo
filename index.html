@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        :root {
+            --wind: 0; /* Range 0 to 1 */
+            --tree-bend: calc(var(--wind) * 0.8deg);
+            --bamboo-bend: calc(var(--wind) * -12deg);
+            --vector-scale: scaleY(var(--wind));
+        }
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; background: #f4f4f4; }
+        .interactive-container { width: 90%; max-width: 900px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        svg { width: 100%; height: auto; }
+        
+        /* Animation Definitions */
+        #tree-trunk { transform: rotate(var(--tree-bend)); transform-origin: bottom; transition: transform 0.4s; }
+        #bamboo-culm { transform: skewX(var(--bamboo-bend)); transform-origin: bottom; transition: transform 0.6s; }
+        .force-vector { transform: var(--vector-scale); transform-origin: center; opacity: var(--wind); transition: all 0.3s; }
+        
+        .label { font-size: 14px; font-weight: bold; fill: #333; }
+        .desc { font-size: 10px; fill: #666; }
+    </style>
+</head>
+<body>
+    <div class="interactive-container">
+        <h2>Gravity vs. Wind: Structural Strategies</h2>
+        <svg viewBox="0 0 800 500">
+            <!-- TREE: Strategy A (Solid Composite) -->
+            <g id="tree-system">
+                <rect id="tree-trunk" x="150" y="150" width="60" height="300" fill="#5d4037" />
+                <circle cx="180" cy="250" r="50" fill="white" stroke="#333" stroke-dasharray="4" />
+                <text x="140" y="190" class="label">Solid Composite</text>
+                <!-- Zoom-In: Micro-Strain Vectors -->
+                <g transform="translate(180, 250)">
+                    <line x1="-15" y1="20" x2="-15" y2="-20" stroke="blue" stroke-width="2" class="force-vector" /> <!-- Tension -->
+                    <line x1="15" y1="-20" x2="15" y2="20" stroke="red" stroke-width="2" class="force-vector" /> <!-- Compression -->
+                </g>
+            </g>
+
+            <!-- BAMBOO: Strategy B (Hollow Nodal Tube) -->
+            <g id="bamboo-system">
+                <g id="bamboo-culm">
+                    <rect x="550" y="100" width="30" height="350" fill="none" stroke="#2e7d32" stroke-width="6" />
+                    <!-- Internal Bracing (Nodes) -->
+                    <line x1="550" y1="200" x2="580" y2="200" stroke="#2e7d32" stroke-width="4" />
+                    <line x1="550" y1="300" x2="580" y2="300" stroke="#2e7d32" stroke-width="4" />
+                </g>
+                <circle cx="565" cy="200" r="50" fill="white" stroke="#333" stroke-dasharray="4" opacity="0.8" />
+                <text x="510" y="80" class="label">Hollow Nodal Tube</text>
+                <text x="510" y="95" class="desc">Internal Bracing prevents buckling</text>
+            </g>
+        </svg>
+
+        <div style="width: 100%; text-align: center; margin-top: 20px;">
+            <label>Wind Velocity / Seismic Force: </label>
+            <input type="range" min="0" max="1" step="0.01" value="0" 
+                   oninput="document.documentElement.style.setProperty('--wind', this.value)">
+        </div>
+    </div>
+</body>
+</html>
